@@ -1,0 +1,166 @@
+/* Questions de Diploma. Format : [question, [bonne réponse, fausse, fausse], explication] */
+var D={
+tena:{nom:'ENAFEP',niv:'6e primaire',px:3,sub:'Examen de fin d’études primaires. Français, maths, sciences et sciences sociales.',m:{
+'Français':[
+['Quel est le pluriel de « un journal » ?',['des journaux','des journals','des journales'],'Les noms en -al font leur pluriel en -aux : journal, journaux.'],
+['Complète : « Je ___ à l’école chaque matin. »',['vais','vas','va'],'Avec « je », le verbe aller au présent s’écrit « je vais ».'],
+['Dans « une belle maison », quelle est la nature du mot « belle » ?',['un adjectif qualificatif','un nom','un verbe'],'« Belle » décrit le nom « maison » : c’est un adjectif qualificatif.'],
+['Quel est le contraire de « grand » ?',['petit','large','long'],'Petit est le contraire de grand.'],
+['Complète : « Les enfants ___ dans la cour. »',['jouent','joue','jouons'],'Le sujet « les enfants » est au pluriel (ils) : ils jouent.'],
+['Quel est le féminin de « un lion » ?',['une lionne','une lione','une lionesse'],'Le féminin de lion est lionne.'],
+['Complète : « Hier, nous ___ au marché. »',['sommes allés','avons allé','allons'],'Le verbe aller se conjugue avec être au passé composé : nous sommes allés.'],
+['Conjugue « finir » au futur avec « tu ».',['tu finiras','tu finis','tu finiriez'],'Au futur, on ajoute -as à l’infinitif : tu finiras.'],
+['Quel est le synonyme de « commencer » ?',['débuter','terminer','arrêter'],'Débuter a le même sens que commencer.'],
+['Complète : « Les élèves sont ___ en classe. »',['attentifs','attentif','attentive'],'L’adjectif s’accorde avec « les élèves » (masculin pluriel) : attentifs.'],
+['Dans « Papa lit le journal », quel est le complément d’objet direct ?',['le journal','Papa','lit'],'On répond à « Papa lit quoi ? » : le journal.'],
+['Conjugue « être » à l’imparfait avec « nous ».',['nous étions','nous sommes','nous serons'],'À l’imparfait, être donne : j’étais, tu étais, il était, nous étions.'],
+],
+'Mathématiques':[
+['25 + 38 = ?',['63','53','73'],'25 + 38 = 63.'],
+['7 × 8 = ?',['56','54','48'],'7 × 8 = 56.'],
+['Quel est le périmètre d’un carré de 6 cm de côté ?',['24 cm','12 cm','36 cm'],'Périmètre = 4 × côté = 4 × 6 = 24 cm.'],
+['Quel est le triple de 14 ?',['42','28','17'],'Triple = 3 fois : 3 × 14 = 42.'],
+['1/2 + 1/4 = ?',['3/4','2/6','1/6'],'1/2 = 2/4, donc 2/4 + 1/4 = 3/4.'],
+['3,5 m = ... cm',['350 cm','35 cm','3 500 cm'],'1 m = 100 cm, donc 3,5 m = 350 cm.'],
+['Quelle est l’aire d’un rectangle de 8 cm sur 5 cm ?',['40 cm²','26 cm²','13 cm²'],'Aire = longueur × largeur = 8 × 5 = 40 cm².'],
+['0,5 + 0,25 = ?',['0,75','0,30','0,55'],'0,50 + 0,25 = 0,75.'],
+['144 ÷ 12 = ?',['12','14','11'],'12 × 12 = 144.'],
+['Quelle est la somme des angles d’un triangle ?',['180°','90°','360°'],'Dans tout triangle, la somme des angles vaut 180°.'],
+['2,5 kg = ... g',['2 500 g','250 g','25 000 g'],'1 kg = 1 000 g, donc 2,5 kg = 2 500 g.'],
+['Combien font les 3/4 de 20 ?',['15','12','5'],'20 ÷ 4 = 5, puis 5 × 3 = 15.'],
+['Combien font 20 % de 150 ?',['30','20','15'],'10 % de 150 = 15, donc 20 % = 30.'],
+['Un train part à 8 h 30 et arrive à 11 h 15. Quelle est la durée du voyage ?',['2 h 45 min','3 h 15 min','2 h 15 min'],'De 8 h 30 à 11 h 30 : 3 h, moins 15 min = 2 h 45 min.'],
+['Quel est le plus petit nombre ?',['0,09','0,3','0,25'],'0,09 < 0,25 < 0,3.'],
+],
+'Sciences':[
+['Quel organe pompe le sang dans le corps ?',['le cœur','le foie','l’estomac'],'Le cœur envoie le sang dans tout le corps.'],
+['Par quelle maladie le moustique anophèle est-il responsable ?',['le paludisme','le choléra','la rougeole'],'L’anophèle femelle transmet le paludisme.'],
+['Que doit-on faire avant de manger pour éviter les maladies ?',['se laver les mains','se peigner','courir'],'Se laver les mains avec du savon éloigne les microbes.'],
+['Quel organe nous permet de voir ?',['l’œil','l’oreille','le nez'],'L’œil est l’organe de la vue.'],
+['Quel gaz de l’air est indispensable à notre respiration ?',['l’oxygène','le gaz carbonique','l’azote'],'Nous respirons l’oxygène de l’air.'],
+['Quelle est la source naturelle de lumière et de chaleur pour la Terre ?',['le Soleil','la Lune','les étoiles'],'Le Soleil éclaire et réchauffe la Terre.'],
+['De quoi les plantes vertes ont-elles besoin pour fabriquer leur nourriture ?',['de lumière, d’eau et d’air','de sable et de pierres','d’huile et de sel'],'La plante utilise la lumière du soleil, l’eau et le gaz carbonique de l’air.'],
+['À quelle température l’eau bout-elle ?',['100 °C','50 °C','0 °C'],'L’eau bout à 100 °C et gèle à 0 °C.'],
+['Comment appelle-t-on un animal qui mange seulement des plantes ?',['un herbivore','un carnivore','un omnivore'],'Herbivore = mange de l’herbe et des plantes.'],
+['Quels aliments sont des aliments « bâtisseurs » ?',['la viande, le poisson et les haricots','le sucre et l’huile','l’eau et le sel'],'Les aliments bâtisseurs font grandir le corps : viande, poisson, œufs, haricots.'],
+['Quel os protège le cerveau ?',['le crâne','le fémur','la côte'],'Le crâne enferme et protège le cerveau.'],
+['Comment appelle-t-on le passage de l’eau liquide à la vapeur ?',['l’évaporation','la solidification','la fusion'],'L’eau qui chauffe devient vapeur : c’est l’évaporation.'],
+],
+'Sciences sociales':[
+['Quelle est la capitale de la RDC ?',['Kinshasa','Lubumbashi','Goma'],'Kinshasa est la capitale de la République démocratique du Congo.'],
+['Quelle est la date de l’indépendance de la RDC ?',['30 juin 1960','1er janvier 1960','4 janvier 1959'],'La RDC est devenue indépendante le 30 juin 1960.'],
+['Quel est le grand fleuve qui traverse la RDC ?',['le fleuve Congo','le Nil','le Niger'],'Le fleuve Congo est le plus grand fleuve du pays.'],
+['De quel pays le Congo a-t-il été une colonie ?',['la Belgique','la France','le Portugal'],'Le Congo belge est devenu indépendant en 1960.'],
+['Quel pays est voisin de la RDC ?',['la Zambie','le Maroc','le Brésil'],'La Zambie est à la frontière sud-est de la RDC.'],
+['Que fait-on quand le feu tricolore est rouge ?',['on s’arrête','on traverse','on accélère'],'Le feu rouge signifie : arrêt obligatoire.'],
+['Qui fut le premier Premier ministre de la RDC ?',['Patrice Emery Lumumba','Mobutu Sese Seko','Laurent-Désiré Kabila'],'Patrice Lumumba dirigea le premier gouvernement en 1960.'],
+['Quelle est la devise de la RDC ?',['Justice – Paix – Travail','Liberté – Égalité – Fraternité','Unité – Travail – Progrès'],'« Justice – Paix – Travail » est la devise nationale.'],
+['Quand fête-t-on le travail ?',['le 1er mai','le 30 juin','le 25 décembre'],'La fête internationale du travail est le 1er mai.'],
+['Quel droit de l’enfant est l’un des plus importants ?',['aller à l’école','conduire une voiture','voter'],'Tout enfant a droit à l’éducation.'],
+['Combien la RDC compte-t-elle de provinces ?',['26','11','15'],'Depuis le découpage de 2015, la RDC compte 26 provinces.'],
+['Quel océan borde la RDC à l’ouest ?',['l’océan Atlantique','l’océan Indien','l’océan Pacifique'],'La RDC a une petite côte sur l’Atlantique.'],
+['Quel est le plus haut sommet de la RDC ?',['le Pic Marguerite (Ruwenzori)','le mont Nimba','le Kilimandjaro'],'Le Pic Marguerite, dans les monts Ruwenzori, dépasse 5 000 m.'],
+],
+}},
+exe:{nom:'Exétat',niv:'6e des humanités',px:3,sub:'Examen d’État. Révise les matières communes à toutes les sections.',m:{
+'Français':[
+['« Il est fort comme un lion » est une figure de style appelée…',['comparaison','métaphore','hyperbole'],'Il y a un mot de comparaison (« comme ») : c’est une comparaison.'],
+['« Bien que » est suivi de…',['l’indicatif','le subjonctif','l’impératif'],'On écrit : bien qu’il soit malade. « Bien que » demande le subjonctif.'],
+['Victor Hugo est un auteur du courant…',['romantique','réaliste','surréaliste'],'Hugo est la grande figure du romantisme français.'],
+['« Le livre qui est sur la table » : « qui est sur la table » est une proposition…',['subordonnée relative','principale','subordonnée conjonctive'],'Elle commence par le pronom relatif « qui » et complète « livre ».'],
+['Passé simple de « je chante ».',['je chantai','je chantais','je chanterai'],'Passé simple, 1re personne : je chantai.'],
+['Qui a écrit « Les Misérables » ?',['Victor Hugo','Émile Zola','Molière'],'« Les Misérables » est un roman de Victor Hugo, paru en 1862.'],
+['Qu’est-ce qu’un champ lexical ?',['un ensemble de mots sur un même thème','un mot qui a deux sens','une suite de rimes'],'Exemple : école, élève, classe, cahier forment le champ lexical de l’école.'],
+['Dans « Je voudrais un café », le conditionnel exprime…',['la politesse','le regret','l’hypothèse'],'Le conditionnel de politesse adoucit une demande.']],
+'Mathématiques':[
+['Quelle est la dérivée de f(x) = x² ?',['2x','x','x³'],'(xⁿ)′ = n·xⁿ⁻¹, donc (x²)′ = 2x.'],
+['Résous x² − 5x + 6 = 0.',['x = 2 ou x = 3','x = 1 ou x = 6','x = −2 ou x = −3'],'x² − 5x + 6 = (x − 2)(x − 3).'],
+['Combien vaut log₁₀(1000) ?',['3','10','100'],'10³ = 1 000, donc log₁₀(1000) = 3.'],
+['Combien vaut sin 30° ?',['1/2','√3/2','1'],'sin 30° = 1/2 (angle remarquable).'],
+['Quelle est la somme des angles d’un quadrilatère ?',['360°','180°','270°'],'On découpe en deux triangles : 2 × 180° = 360°.'],
+['Dans un triangle rectangle de côtés 3 et 4, quelle est l’hypoténuse ?',['5','7','6'],'Pythagore : 3² + 4² = 9 + 16 = 25, donc √25 = 5.'],
+['Quelle est l’aire d’un cercle de rayon r ?',['πr²','2πr','πr'],'Aire = πr². Le périmètre est 2πr.'],
+['Quel est le discriminant de ax² + bx + c ?',['b² − 4ac','b² + 4ac','2b − 4ac'],'Δ = b² − 4ac. S’il est positif, il y a deux solutions.']],
+'Sciences':[
+['Quelle est la formule chimique de l’eau ?',['H₂O','CO₂','O₂'],'Une molécule d’eau a deux atomes d’hydrogène et un d’oxygène.'],
+['Quelle est l’unité de force dans le système international ?',['le newton','le joule','le watt'],'La force se mesure en newtons (N).'],
+['Quelle est la loi d’Ohm ?',['U = R × I','U = R ÷ I','U = I ÷ R'],'Tension (V) = résistance (Ω) × intensité (A).'],
+['Quel organite de la cellule végétale fait la photosynthèse ?',['le chloroplaste','le noyau','la mitochondrie'],'Le chloroplaste contient la chlorophylle, qui capte la lumière.'],
+['Quel est le pH d’une solution neutre ?',['7','0','14'],'pH < 7 : acide. pH > 7 : basique. L’eau pure est à 7.'],
+['Quelle est la vitesse de la lumière environ ?',['300 000 km/s','3 000 km/s','30 000 km/h'],'La lumière va à environ 300 000 kilomètres par seconde.'],
+['Quel est le symbole chimique du sodium ?',['Na','So','S'],'Na vient du latin natrium. S est le soufre.'],
+['Quelle molécule porte l’information génétique ?',['l’ADN','l’ATP','l’eau'],'L’ADN est dans le noyau et contient les gènes.']],
+'Histoire-Géographie':[
+['Quelle année la RDC est-elle devenue indépendante ?',['1960','1885','1997'],'Le 30 juin 1960.'],
+['Qui fut le premier président de la République du Congo en 1960 ?',['Joseph Kasa-Vubu','Laurent-Désiré Kabila','Mobutu Sese Seko'],'Kasa-Vubu fut président, Lumumba Premier ministre.'],
+['Comment s’appelait le pays de 1971 à 1997 ?',['le Zaïre','le Congo belge','le Katanga'],'Mobutu a rebaptisé le pays Zaïre en 1971.'],
+['En quelle année la Seconde Guerre mondiale s’est-elle terminée ?',['1945','1918','1939'],'Elle se termine en 1945. 1918 est la fin de la Première Guerre.'],
+['Quel est le plus long fleuve d’Afrique ?',['le Nil','le Congo','le Niger'],'Le Nil mesure environ 6 650 km.'],
+['Lequel est un pays voisin de la RDC ?',['la Zambie','le Kenya','la Namibie'],'La RDC touche 9 pays, dont la Zambie, l’Angola et l’Ouganda.'],
+['La conférence de Berlin s’est tenue en…',['1884-1885','1914','1960'],'Elle a organisé le partage colonial de l’Afrique.'],
+['En quelle année a eu lieu la Révolution française ?',['1789','1848','1914'],'La prise de la Bastille a eu lieu le 14 juillet 1789.']],
+'Anglais':[
+['She ___ to school every day.',['goes','go','going'],'À la 3e personne du singulier, on ajoute -s ou -es : she goes.'],
+['Quel est le passé de « go » ?',['went','goed','gone'],'« go » est irrégulier : go, went, gone.'],
+['Where ___ you from?',['are','is','am'],'Avec « you », on utilise « are » : Where are you from?'],
+['Quel est le pluriel de « child » ?',['children','childs','childrens'],'Pluriel irrégulier : child, children.'],
+['I have lived here ___ 2010.',['since','for','from'],'« since » + une date ; « for » + une durée.'],
+['Quel est le contraire de « big » ?',['small','tall','long'],'Big = grand, small = petit.'],
+['Comment dit-on « merci » en anglais ?',['thank you','please','sorry'],'Thank you = merci. Please = s’il vous plaît.'],
+['If I ___ rich, I would travel the world.',['were','am','will be'],'Au conditionnel (if + prétérit), on dit « if I were ».']]}}
+};
+
+/* Matières propres à chaque section de la 6e des humanités */
+D.exe.sec={
+'Pédagogie générale':[
+['Qui est considéré comme le père de la pédagogie moderne (« Didactica magna ») ?',['Comenius','Piaget','Pasteur'],'Jan Amos Comenius, au XVIIe siècle, a posé les bases de l’enseignement pour tous.'],
+['Que veut dire « didactique » ?',['l’art d’enseigner','l’art de soigner','l’art de commercer'],'La didactique étudie comment enseigner une matière.'],
+['Qui a créé la méthode Montessori ?',['Maria Montessori','Jean Piaget','Paul Langevin'],'Maria Montessori, médecin italienne, a imaginé cette méthode centrée sur l’enfant.']],
+'Littéraire':[
+['Qui a écrit « Le Cid » ?',['Corneille','Molière','Racine'],'« Le Cid » est une tragi-comédie de Pierre Corneille (1637).'],
+['« Le Malade imaginaire » de Molière est…',['une comédie','une tragédie','un roman'],'C’est une comédie-ballet de Molière.'],
+['Combien de syllabes compte un alexandrin ?',['12','8','10'],'L’alexandrin est un vers de douze syllabes.']],
+'Scientifique':[
+['Quelle est la formule de l’énergie cinétique ?',['Ec = ½ m v²','Ec = m g h','Ec = m v'],'L’énergie cinétique vaut un demi de la masse fois la vitesse au carré.'],
+['Quelle est la dérivée de sin x ?',['cos x','−cos x','sin x'],'(sin x)′ = cos x.'],
+['Que mesure l’ampère ?',['l’intensité du courant électrique','la tension','la résistance'],'L’ampère (A) mesure l’intensité du courant.']],
+'Commerciale et gestion':[
+['Que présente un bilan ?',['le patrimoine de l’entreprise (actif et passif)','les salaires du mois','la liste des clients'],'Le bilan est une photo des biens (actif) et des dettes et capitaux (passif) à une date.'],
+['Comment calcule-t-on le résultat d’une entreprise ?',['produits − charges','charges + produits','actif − produits'],'Résultat = produits − charges. Positif, c’est un bénéfice.'],
+['Que veut dire TVA ?',['taxe sur la valeur ajoutée','taxe sur la vente annuelle','titre de valeur acquise'],'La TVA est un impôt sur la consommation.']],
+'Électricité':[
+['Quelle est l’unité de résistance électrique ?',['l’ohm','le volt','l’ampère'],'La résistance se mesure en ohms (Ω).'],
+['Quel appareil mesure la tension ?',['le voltmètre','l’ampèremètre','l’ohmmètre'],'Le voltmètre se branche en dérivation.'],
+['Quelle est la formule de la puissance électrique ?',['P = U × I','P = U ÷ I','P = R ÷ I'],'Puissance (W) = tension (V) × intensité (A).']],
+'Mécanique générale':[
+['À quoi sert l’huile moteur ?',['réduire les frottements','augmenter la vitesse','refroidir les pneus'],'Elle lubrifie les pièces en mouvement et limite l’usure.'],
+['Quel est le deuxième temps d’un moteur à 4 temps ?',['la compression','l’admission','l’échappement'],'Les 4 temps : admission, compression, explosion-détente, échappement.'],
+['Quelle est l’unité du couple moteur ?',['le newton-mètre (N·m)','le watt','le litre'],'Le couple se mesure en newton-mètres.']],
+'Construction':[
+['Avec quoi fait-on du béton ?',['ciment, sable, gravier et eau','sable et eau','ciment et briques'],'Le béton mélange ciment, sable, gravier et eau.'],
+['Quel outil vérifie qu’une surface est horizontale ?',['le niveau à bulle','le fil à plomb','le mètre ruban'],'La bulle centrée montre que la surface est horizontale.'],
+['Sur un plan à l’échelle 1/100, 1 cm représente…',['1 m','10 cm','100 m'],'1 cm sur le plan = 100 cm réels = 1 m.']],
+'Informatique':[
+['Que veut dire RAM ?',['mémoire vive','mémoire morte','disque dur'],'RAM = Random Access Memory, la mémoire de travail de l’ordinateur.'],
+['Combien de bits y a-t-il dans un octet ?',['8','4','16'],'1 octet = 8 bits.'],
+['À quoi sert le langage HTML ?',['structurer une page web','calculer des formules','réparer un ordinateur'],'HTML décrit la structure d’une page web : titres, textes, images.']],
+'Électronique':[
+['Quel composant laisse passer le courant dans un seul sens ?',['la diode','la résistance','le condensateur'],'La diode est un clapet anti-retour pour le courant.'],
+['Que fait un condensateur ?',['il stocke de l’énergie électrique','il coupe le courant','il chauffe'],'Un condensateur emmagasine des charges électriques.'],
+['À quoi sert un transistor ?',['amplifier ou commuter un signal','mesurer la température','produire de la lumière'],'Le transistor est la brique de base de l’électronique.']],
+'Coupe et couture':[
+['Quel outil mesure le tour de taille ?',['le mètre ruban','la règle en bois','l’équerre'],'Le mètre ruban souple épouse le corps.'],
+['Qu’est-ce qu’un patron ?',['un modèle en papier pour tailler le vêtement','un fil spécial','une machine à coudre'],'On trace le patron sur le tissu avant de couper.'],
+['Quel outil sert à couper le tissu ?',['les ciseaux de couturière','le couteau de cuisine','la scie'],'Les ciseaux de couturière coupent net sans abîmer le tissu.']],
+'Agriculture et vétérinaire':[
+['Que représente le « N » dans un engrais NPK ?',['l’azote','le nickel','le sodium'],'NPK = azote (N), phosphore (P), potassium (K).'],
+['Lequel de ces animaux est un ruminant ?',['la vache','le porc','la poule'],'Les ruminants ont un estomac à plusieurs poches.'],
+['À quoi servent les vaccins pour les animaux ?',['prévenir les maladies','augmenter le poids tout de suite','remplacer la nourriture'],'Le vaccin prépare l’organisme à se défendre.']],
+'Nutrition':[
+['Quels nutriments construisent les muscles ?',['les protéines','les glucides','les fibres'],'Viande, poisson, œufs et haricots apportent des protéines.'],
+['Quels nutriments donnent surtout de l’énergie rapide ?',['les glucides','les protéines','les minéraux'],'Les glucides (manioc, riz, pain) sont la source d’énergie principale.'],
+['Quelle vitamine le corps fabrique-t-il avec le soleil ?',['la vitamine D','la vitamine C','la vitamine B12'],'La peau produit la vitamine D au soleil.']],
+'Technique médicale':[
+['Quelle est la température normale du corps humain ?',['environ 37 °C','environ 30 °C','environ 42 °C'],'Au-dessus de 38 °C, on parle de fièvre.'],
+['Quel appareil mesure la tension artérielle ?',['le tensiomètre','le thermomètre','le stéthoscope'],'Le tensiomètre mesure la pression du sang.'],
+['Quelle molécule du sang transporte l’oxygène ?',['l’hémoglobine','l’insuline','la mélanine'],'L’hémoglobine se trouve dans les globules rouges.']]};
