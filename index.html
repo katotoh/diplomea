@@ -284,10 +284,12 @@ x.fillStyle='#17124D';x.font='800 78px '+F;x.fillText(p>=80?'Champion !':p>=50?'
 var bw=x.measureText(p+' % de réussite').width;x.fillStyle='#6b6a8a';x.font='600 48px '+F;x.fillText(p+' % de réussite',W/2,1180);
 x.fillStyle='#fff';x.font='800 104px '+F;x.fillText('Peux-tu me battre ?',W/2,1450);
 rr(90,1520,900,120,60);x.fillStyle='#F2C14E';x.fill();x.fillStyle='#17124D';x.font='800 50px '+F;x.fillText('Chaque mois : un iPhone à gagner',W/2,1597);
-x.fillStyle='rgba(255,255,255,.92)';x.font='700 66px '+F;x.fillText('www.diplomea.com',W/2,1780);
+x.fillStyle='rgba(255,255,255,.92)';x.font='800 84px '+F;x.fillText('www.diplomea.com',W/2,1785);
 x.font='600 40px '+F;x.fillStyle='rgba(255,255,255,.7)';x.fillText('3 $ par mois · Entraîne-toi à l’Exétat',W/2,1850);
 return c}
+function shareLink(){var n=S.qs.length,t='J’ai fait '+S.ok+'/'+n+' à l’Exétat sur Diplomea ! Peux-tu me battre ? 👉 https://www.diplomea.com';if(navigator.share){navigator.share({title:'Diplomea',text:t,url:'https://www.diplomea.com'}).catch(function(){})}else{window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}}
 function shareRes(){var n=S.qs.length,ok=S.ok,c=shareCanvas(),t='J’ai fait '+ok+'/'+n+' à l’Exétat sur Diplomea ! Peux-tu me battre ? 👉 https://www.diplomea.com';
+try{navigator.clipboard.writeText(t)}catch(e){}
 c.toBlob(function(b){var f=new File([b],'mon-score-diplomea.png',{type:'image/png'});
 if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:t}).catch(function(){})}
 else{var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;document.body.appendChild(a);a.click();a.remove();window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}},'image/png')}
@@ -297,8 +299,8 @@ if(!S.trial&&p>=50){var DN={};try{DN=JSON.parse(localStorage.getItem('rx_d')||'{
 app.innerHTML='<div style="margin-top:26px;text-align:center"><div class="mut">'+D[S.k].nom+' · '+(S.sel==='Toutes'?'toutes les matières':S.sel)+'</div><div class="big" style="margin-top:10px">'+S.ok+'/'+n+'</div><h2 style="margin-top:12px">'+msg+'</h2></div>'+
 (S.miss.length?'<div><h2 style="margin-bottom:10px">Tes erreurs ('+S.miss.length+')</h2>'+S.miss.map(function(q){return '<div class="ex2" style="margin-bottom:10px"><b>'+q.t+'</b><div style="margin-top:4px;color:var(--okc)">'+q.c+'</div><div class="mut" style="margin-top:4px">'+q.e+'</div></div>'}).join('')+'</div>':'<div class="ex2">Sans faute ! Essaie une autre matière.</div>')+
 (nx?'<div class="card" style="text-align:center"><div class="mut">Bravo ! Passe à une autre matière</div><h2 style="margin:6px 0 12px">'+nx+'</h2><button class="btn" id="nx">Essayer '+nx+'</button></div>':'')+
-'<div style="margin-top:auto"><button class="btn" id="sh" style="background:#16a34a!important;margin-bottom:10px;box-shadow:0 8px 22px rgba(22,163,74,.35)!important">Partager mon résultat sur mon statut</button><button class="btn" id="a">'+(S.trial?'Passer au paiement · '+D[S.k].px+' $ par mois':'Rejouer une série')+'</button><button class="lnk" id="h" style="width:100%">Accueil</button></div>';
-document.getElementById('a').onclick=function(){S.trial?pay(S.k):start(S.k,S.sel)};(function(){var e=document.querySelector('.big'),t0=Date.now(),n=S.ok,N=S.qs.length;if(!e)return;var iv=setInterval(function(){var p=Math.min(1,(Date.now()-t0)/900),v=Math.round(n*(1-Math.pow(1-p,3)));e.textContent=v+'/'+N;if(p>=1)clearInterval(iv)},30)})();document.getElementById('sh').onclick=shareRes;document.getElementById('h').onclick=home;var nb=document.getElementById('nx');if(nb)nb.onclick=function(){start(S.k,nx)};window.scrollTo(0,0)}
+'<div style="margin-top:auto"><button class="btn" id="sh" style="background:#16a34a!important;margin-bottom:10px;box-shadow:0 8px 22px rgba(22,163,74,.35)!important">Partager mon résultat sur mon statut</button><button class="btn" id="sl" style="background:#25D366!important;margin-bottom:10px;box-shadow:none!important">Envoyer le lien à mes amis</button><button class="btn" id="a">'+(S.trial?'Passer au paiement · '+D[S.k].px+' $ par mois':'Rejouer une série')+'</button><button class="lnk" id="h" style="width:100%">Accueil</button></div>';
+document.getElementById('a').onclick=function(){S.trial?pay(S.k):start(S.k,S.sel)};(function(){var e=document.querySelector('.big'),t0=Date.now(),n=S.ok,N=S.qs.length;if(!e)return;var iv=setInterval(function(){var p=Math.min(1,(Date.now()-t0)/900),v=Math.round(n*(1-Math.pow(1-p,3)));e.textContent=v+'/'+N;if(p>=1)clearInterval(iv)},30)})();document.getElementById('sh').onclick=shareRes;document.getElementById('sl').onclick=shareLink;document.getElementById('h').onclick=home;var nb=document.getElementById('nx');if(nb)nb.onclick=function(){start(S.k,nx)};window.scrollTo(0,0)}
 
 
 /* ===== Compte et serveur (secours local si le serveur ne répond pas) ===== */
