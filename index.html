@@ -336,16 +336,22 @@ if(ph.length!==9){msg.textContent=ERR.telephone_invalide;return}if(pn.length<4){
 var body={phone:'+243'+ph,pin:pn};if(reg){body.name=document.getElementById('nm').value;body.school=PF.s;body.province=PF.p;body.exam=LV||'tena';if(SEC&&body.exam==='exe')body.option=SEC}
 b.disabled=true;msg.style.color='var(--mut)';msg.textContent='Un instant…';
 api(reg?'register':'login',body).then(function(r){TK=r.token;try{localStorage.setItem('rx_tk',TK)}catch(e){}return sync()}).then(function(){home()}).catch(function(e){b.disabled=false;msg.style.color='var(--noc)';msg.textContent=ERR[e.error]||ERR.erreur_serveur})}}
+var BSC='all';
 function board(){var k=LV||'tena';
-app.innerHTML='<div style="margin-top:20px;padding-right:100px"><button class="lnk" id="bk" style="padding:0 0 8px">← Retour</button><h1>Classement</h1><div class="mut" style="margin-top:8px">'+D[k].nom+' · 1 bonne réponse = 10 à 20 points selon ta vitesse.</div></div><div id="bd" class="card"><div class="mut">Chargement…</div></div>';
+app.innerHTML='<div style="margin-top:20px;padding-right:100px"><button class="lnk" id="bk" style="padding:0 0 8px">← Retour</button><h1>Classement</h1><div class="mut" style="margin-top:8px">'+D[k].nom+' · 1 bonne réponse = 10 à 20 points selon ta vitesse.</div></div><div id="bt" style="display:flex;gap:8px;margin:14px 0 10px"><button class="chip" id="b1" style="flex:1">Général</button><button class="chip" id="b2" style="flex:1">Mon option</button></div><div id="bd" class="card"><div class="mut">Chargement…</div></div>';
 document.getElementById('bk').onclick=home;
-api('weekly',{exam:k}).then(function(r){
+var b1=document.getElementById('b1'),b2=document.getElementById('b2');
+function sty(){[[b1,'all'],[b2,'option']].forEach(function(p){var on=BSC===p[1];p[0].style.flex='1';p[0].classList.toggle('on',on)})}
+sty();b1.onclick=function(){BSC='all';board()};b2.onclick=function(){BSC='option';board()};
+api('weekly',{exam:k,scope:BSC}).then(function(r){
+if(BSC==='option'&&r.scope!=='option'){document.getElementById('bd').innerHTML='<div class="mut">Choisis d’abord ton option pour voir le classement de ton option.</div>';return}
+var ttl=BSC==='option'&&r.opt?'<div class="mut" style="margin-bottom:8px">Classement de ton option : <b style="color:var(--fg)">'+esc(r.opt)+'</b></div>':'';
 var li=function(a){return a.length?a.map(function(t,i){return '<div class="li"><span>'+(i+1)+'. '+esc(t.nom)+'</span><b>'+t.points+' pts</b></div>'}).join(''):'<div class="mut" style="padding:6px 0">Personne pour l’instant. Fais une série pour être le premier !</div>'};
 var me=r.day.me,mt='<div class="li" style="margin-top:8px"><span>Mes points aujourd’hui</span><b>'+me.points+(me.rank?' · '+me.rank+(me.rank===1?'er':'e'):'')+'</b></div>';
 var h;
 if(r.sat){h='<div style="padding:12px;border:1px solid var(--ac);border-radius:14px;margin-bottom:14px;line-height:1.4">🏆 <b style="color:var(--fg)">Concours du samedi : '+PRIZE[k]+' à gagner !</b><br><span class="mut">🟢 '+r.online+' élève'+(r.online>1?'s':'')+' en ligne aujourd’hui</span></div><b style="color:var(--fg)">Classement du concours (en direct)</b>'+li(r.day.top)+mt}
 else{var d=r.days;h='<div style="padding:12px;border:1px solid var(--ac);border-radius:14px;margin-bottom:14px;line-height:1.4">🏆 <b style="color:var(--fg)">Prochain concours : samedi</b><br><span class="mut">'+(d===1?'C’est demain ! ':'Dans '+d+' jours. ')+'Entraîne-toi pour gagner '+PRIZE[k]+'.</span></div><b style="color:var(--fg)">Classement du jour</b>'+li(r.day.top)+mt+'<div style="margin-top:16px"><b style="color:var(--fg)">Gagnants du samedi '+esc(r.last.date)+'</b>'+li(r.last.top.slice(0,3))+'</div>'}
-document.getElementById('bd').innerHTML=h}).catch(function(e){var bd=document.getElementById('bd');if(!bd)return;bd.outerHTML=stt(e&&e.error==='reseau'?IC_OFF:IC_ERR,e&&e.error==='reseau'?'Pas de connexion':'Petit souci',ERR[e&&e.error]||ERR.erreur_serveur,'Réessayer');var x=document.getElementById('stb');if(x)x.onclick=board})}
+document.getElementById('bd').innerHTML=ttl+h}).catch(function(e){var bd=document.getElementById('bd');if(!bd)return;bd.outerHTML=stt(e&&e.error==='reseau'?IC_OFF:IC_ERR,e&&e.error==='reseau'?'Pas de connexion':'Petit souci',ERR[e&&e.error]||ERR.erreur_serveur,'Réessayer');var x=document.getElementById('stb');if(x)x.onclick=board})}
 function start(k,sel,lim){if(!TK)return acct('reg');
 if(lim?(TR[k]&&!act(k)):!act(k)){pay(k);return}
 api('questions',{exam:k,subject:sel,trial:!!lim,limit:NQ}).then(function(r){if(!r.q||!r.q.length)throw{error:'vide'};
